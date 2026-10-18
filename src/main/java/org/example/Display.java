@@ -46,6 +46,7 @@ public class Display extends JPanel implements KeyListener {
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.setResizable(false);
         window.setVisible(true);
+        requestFocusInWindow();
     }
 
     private JMenuBar createMenuBar() {
@@ -56,7 +57,8 @@ public class Display extends JPanel implements KeyListener {
             try {
                 openRomDialog();
             } catch (IOException ex) {
-                throw new RuntimeException(ex);
+                JOptionPane.showMessageDialog(window, "Failed to load ROM: " + ex.getMessage(),
+                        "Error", JOptionPane.ERROR_MESSAGE);
             }
         });
         fileMenu.add(openRom);
@@ -71,11 +73,14 @@ public class Display extends JPanel implements KeyListener {
         String file = dialog.getFile();
         if(file != null) {
             File romFile = new File(dialog.getDirectory(), file);
-            chip8.reset();
-            chip8.loadRom(romFile.getAbsolutePath());
-            Main.romLoaded = true;
+            synchronized (chip8) {
+                chip8.reset();
+                chip8.loadRom(romFile.getAbsolutePath());
+                Main.romLoaded = true;
+            }
             System.out.println("Selected ROM: " + romFile.getAbsolutePath());
         }
+        requestFocusInWindow();
     }
 
     private int mapKey(int keyCode) {

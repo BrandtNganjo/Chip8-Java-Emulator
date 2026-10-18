@@ -3,6 +3,7 @@ import java.io.IOException;
 
 public class Main {
     public static boolean romLoaded = false;
+
     public static void main(String[] args) throws InterruptedException {
         Chip8 chip8 = new Chip8();
         chip8.initialize();
@@ -21,9 +22,11 @@ public class Main {
                 // Checks if it is time to update the timers and display. If the difference b
                 long now = System.nanoTime();
                 if(now - lastTimerUpdate >= timerInterval) {
-                    chip8.updateTimers();
+                    if(romLoaded) {
+                        chip8.updateTimers();
+                    }
                     display.repaint();
-                    lastTimerUpdate = now;
+                    lastTimerUpdate += (long)timerInterval;
                 }
                 // Sleep for 2ms to limit the CPU to ~500 instructions per second.
                 Thread.sleep(1);
