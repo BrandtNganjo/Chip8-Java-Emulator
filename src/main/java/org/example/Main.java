@@ -1,9 +1,16 @@
 package org.example;
+import javax.swing.*;
 import java.io.IOException;
 
 public class Main {
     public static boolean romLoaded = false;
     public static void main(String[] args) throws InterruptedException {
+        SwingUtilities.invokeLater(() -> {
+            try{
+                UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            } catch (Exception ignored) {}
+        });
+
         Chip8 chip8 = new Chip8();
         chip8.initialize();
 
